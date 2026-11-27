@@ -99,3 +99,7 @@ Game tests (Fabric):
 ./gradlew :fabric:runGameTest          # server game tests
 ./gradlew :fabric:runClientGameTest    # client game test (needs a display), takes screenshots
 ```
+
+## License
+
+[MIT](LICENSE)
