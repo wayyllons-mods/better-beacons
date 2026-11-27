@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.betterbeacons.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BeaconBlockEntityMixin",
+    "BeaconMenuMixin",
+    "NaturalSpawnerMixin",
+    "PhantomSpawnerMixin"
+  ],
+  "client": [
+    "client.BeaconRendererMixin",
+    "client.BeaconScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

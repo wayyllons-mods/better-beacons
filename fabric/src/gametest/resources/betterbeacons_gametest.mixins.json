@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.betterbeacons.gametest.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BeaconBlockEntityTestAccess",
+    "NaturalSpawnerTestAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

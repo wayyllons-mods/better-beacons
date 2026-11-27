@@ -1,0 +1,12 @@
+{
+  "betterbeacons.gui.storage": "Storage",
+  "betterbeacons.gui.inactive": "Inactive",
+  "betterbeacons.gui.needs_base": "Needs 3x3 base",
+  "betterbeacons.gui.level": "Level %s",
+  "betterbeacons.gui.range": "Range %s",
+  "betterbeacons.gui.blocks": "Blocks %s/%s",
+  "betterbeacons.gui.blocks_count": "Blocks %s",
+  "betterbeacons.gui.blocks_max": "Blocks %s (max)",
+  "betterbeacons.gui.spawn_toggle": "Block Mobs",
+  "betterbeacons.gui.spawn_toggle.tooltip": "While this beacon is active, natural hostile mob and phantom spawns are blocked within its effect range. Spawners, spawn eggs, raids and patrols are not affected."
+}

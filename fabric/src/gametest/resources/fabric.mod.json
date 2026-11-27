@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 1,
+    "id": "betterbeacons_gametest",
+    "version": "1.0.0",
+    "name": "Better Beacons Game Tests",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-gametest": [
+            "dev.betterbeacons.gametest.BetterBeaconsGameTests"
+        ],
+        "fabric-client-gametest": [
+            "dev.betterbeacons.gametest.BetterBeaconsClientGameTest"
+        ]
+    },
+    "mixins": [
+        "betterbeacons_gametest.mixins.json"
+    ],
+    "depends": {
+        "betterbeacons": "*",
+        "fabric-gametest-api-v1": "*",
+        "fabric-client-gametest-api-v1": "*"
+    }
+}
