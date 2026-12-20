@@ -26,6 +26,8 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
     )
     private void betterbeacons$shiftGui(CallbackInfo ci) {
         this.leftPos += BeaconPanel.SHIFT;
+        // 26.4: super.init() already built the slot widgets from the unshifted leftPos; move them along.
+        this.updateScreenPositions();
     }
 
     @Inject(method = "init", at = @At("TAIL"))
@@ -47,29 +49,29 @@ public abstract class BeaconScreenMixin extends AbstractContainerScreen<BeaconMe
         method = "extractBackground",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+            target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
             shift = At.Shift.AFTER
         )
     )
-    private void betterbeacons$beginShiftedBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void betterbeacons$beginShiftedBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         graphics.pose().pushMatrix();
         graphics.pose().translate(this.leftPos - (this.width - this.imageWidth) / 2, 0.0F);
     }
 
     @Inject(method = "extractBackground", at = @At("TAIL"))
-    private void betterbeacons$endShiftedBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void betterbeacons$endShiftedBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         graphics.pose().popMatrix();
         BeaconPanel.extractBackground(graphics, this.leftPos, this.topPos, this.menu);
     }
 
     @Inject(method = "extractLabels", at = @At("TAIL"))
-    private void betterbeacons$extractPanelLabels(GuiGraphicsExtractor graphics, int xm, int ym, CallbackInfo ci) {
+    private void betterbeacons$extractPanelLabels(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         BeaconPanel.extractLabels(graphics, this.font, this.menu);
     }
 
     /** Clicks on the side panel are not "outside" the GUI (otherwise a carried stack would be dropped). */
     @Override
-    protected boolean hasClickedOutside(double mx, double my, int xo, int yo) {
-        return super.hasClickedOutside(mx, my, xo, yo) && !BeaconPanel.contains(mx, my, this.leftPos, this.topPos);
+    protected boolean hasClickedOutside(double mx, double my) {
+        return super.hasClickedOutside(mx, my) && !BeaconPanel.contains(mx, my, this.leftPos, this.topPos);
     }
 }

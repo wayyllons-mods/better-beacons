@@ -70,10 +70,10 @@ Changes to the storage take effect within a tick, as long as the beam is unobstr
 
 ## Supported versions
 
-| Loader   | Minecraft | Loader version          |
-|----------|-----------|-------------------------|
-| Fabric   | 26.3      | Fabric Loader 0.20.1+   |
-| NeoForge | 26.3      | NeoForge 26.3.0.118+    |
+| Loader   | Minecraft | Loader version           |
+|----------|-----------|--------------------------|
+| Fabric   | 26.4      | Fabric Loader 0.20.1+    |
+| NeoForge | 26.4      | NeoForge 26.4.0.34-beta+ |
 
 The mod needs Java 25. On Fabric, Fabric API is optional: install it if you want the mod's translations
 to load. Without it, the screen falls back to built-in English text.
@@ -87,8 +87,8 @@ You need JDK 25.
 ```
 
 The jars are written to:
-- `fabric/build/libs/betterbeacons-fabric-26.3-<version>.jar`
-- `neoforge/build/libs/betterbeacons-neoforge-26.3-<version>.jar`
+- `fabric/build/libs/betterbeacons-fabric-26.4-<version>.jar`
+- `neoforge/build/libs/betterbeacons-neoforge-26.4-<version>.jar`
 
 The project follows the MultiLoader layout. All game logic and mixins live in `common`. `fabric` and
 `neoforge` hold only the loader metadata, entrypoints, and one NeoForge-only render bounding box mixin.

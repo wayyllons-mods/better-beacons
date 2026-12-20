@@ -46,12 +46,12 @@ public class SpawnToggleButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void extractContents(GuiGraphicsExtractor g) {
         Minecraft minecraft = Minecraft.getInstance();
         boolean on = this.isOn();
         int x = this.getX();
         int y = this.getY();
-        boolean hot = this.isHoveredOrFocused();
+        boolean hot = this.isHovered() || this.isFocused();
         g.text(minecraft.font, this.label, x, y + (this.height - 8) / 2, hot ? 0xFF000000 : 0xFF404040, false);
 
         int tx = x + this.width - TRACK_W;

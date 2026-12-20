@@ -8,7 +8,7 @@ public class StorageSlot extends Slot {
     private final BeaconStorage storage;
 
     public StorageSlot(BeaconStorage storage, int slot, int x, int y) {
-        super(storage, slot, x, y);
+        super(storage, slot, x, y, Slot.Section.CONTAINER);
         this.storage = storage;
     }
 
